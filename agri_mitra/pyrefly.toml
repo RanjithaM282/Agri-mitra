@@ -1,0 +1,11 @@
+python-interpreter-path = "C:/Python313/python.exe"
+
+search-path = [
+    "backend",
+    "backend/app",
+    "backend/services"
+]
+
+site-package-path = [
+    "C:/Python313/Lib/site-packages"
+]

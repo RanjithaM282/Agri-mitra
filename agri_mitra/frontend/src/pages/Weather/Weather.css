@@ -1,0 +1,360 @@
+/* =========================================================
+   AGRI MITRA — ATMOSPHERIC SATELLITE & LIVE WEATHER
+   Theme: Sky & Field Botanical Harmony
+   ========================================================= */
+
+.am-weather-page {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 12px 16px 60px;
+  animation: amFadeUp 0.35s ease-out;
+}
+
+/* Farm Switcher & Status Bar */
+.am-weather-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 16px;
+  background: #ffffff;
+  padding: 16px 22px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+
+.am-weather-bar-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.am-weather-select-pill {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--surface-botanical);
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  border: 1.5px solid var(--border-strong);
+  color: var(--green-950);
+  font-weight: 700;
+  font-size: 13.5px;
+}
+
+.am-weather-select-pill select {
+  background: transparent;
+  border: none;
+  font-weight: 750;
+  color: var(--green-900);
+  outline: none;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.am-refresh-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #ffffff;
+  border: 1.5px solid var(--border-strong);
+  color: var(--green-800);
+  padding: 8px 16px;
+  border-radius: var(--radius-pill);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.am-refresh-btn:hover {
+  background: var(--green-50);
+  border-color: var(--green-500);
+  color: var(--green-900);
+  transform: translateY(-1px);
+}
+
+/* Weather Main Grid */
+.am-weather-grid-2col {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 22px;
+}
+
+@media (max-width: 1024px) {
+  .am-weather-grid-2col {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Primary Live Meteorological Display Card */
+.am-weather-card-live {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-xl);
+  background: linear-gradient(135deg, #07331e 0%, #0d4a2b 55%, #15803d 100%);
+  color: #ffffff;
+  padding: 32px 30px;
+  box-shadow: 0 16px 40px rgba(7, 51, 30, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.am-weather-live-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.am-live-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(8px);
+  padding: 5px 13px;
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #86efac;
+  border: 1px solid rgba(134, 239, 172, 0.3);
+}
+
+.am-weather-temp-hero {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-bottom: 30px;
+}
+
+.am-weather-hero-emoji {
+  font-size: 78px;
+  line-height: 1;
+  filter: drop-shadow(0 8px 16px rgba(0, 0, 0, 0.25));
+  animation: amLeafFloat 5s ease-in-out infinite;
+}
+
+.am-weather-temp-number {
+  font-size: 64px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+.am-weather-desc-badge {
+  font-size: 18px;
+  font-weight: 750;
+  color: #bbf7d0;
+  margin-top: 6px;
+}
+
+.am-weather-feels-text {
+  font-size: 13.5px;
+  color: #d1fae5;
+  margin-top: 4px;
+}
+
+/* 4-Stat Metric Chips inside Live Card */
+.am-weather-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+@media (max-width: 640px) {
+  .am-weather-metrics-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.am-wmetric-tile {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--radius);
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: all var(--transition);
+}
+
+.am-wmetric-tile:hover {
+  background: rgba(255, 255, 255, 0.16);
+  transform: translateY(-2px);
+}
+
+.am-wmetric-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #86efac;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+}
+
+.am-wmetric-val {
+  font-size: 20px;
+  font-weight: 850;
+  color: #ffffff;
+  letter-spacing: -0.01em;
+}
+
+.am-wmetric-sub {
+  font-size: 11px;
+  color: #d1fae5;
+}
+
+/* Agricultural Advisory Card */
+.am-weather-card-advisory {
+  background: #ffffff;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 28px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.am-advisory-title-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.am-advisory-icon-wrap {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius);
+  background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--green-800);
+  box-shadow: 0 4px 12px rgba(34, 197, 94, 0.18);
+}
+
+.am-advisory-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.am-advisory-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  background: var(--surface-botanical);
+  padding: 12px 14px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border-light);
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: var(--text);
+  font-weight: 550;
+  transition: all var(--transition);
+}
+
+.am-advisory-item:hover {
+  background: #ffffff;
+  border-color: var(--green-400);
+  box-shadow: var(--shadow-sm);
+  transform: translateX(3px);
+}
+
+.am-advisory-bullet {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--green-100);
+  color: var(--green-700);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+/* 5-Day Visual Forecast Strip */
+.am-weather-card-5day {
+  background: #ffffff;
+  border-radius: var(--radius-xl);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  padding: 28px 24px;
+}
+
+.am-5day-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 14px;
+  margin-top: 18px;
+}
+
+@media (max-width: 768px) {
+  .am-5day-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.am-5day-card {
+  background: var(--surface-botanical);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 20px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: all var(--transition-bounce);
+}
+
+.am-5day-card.is-today {
+  background: linear-gradient(135deg, #f0fdf4 0%, #dcfce7 100%);
+  border-color: var(--green-500);
+  box-shadow: 0 6px 18px rgba(34, 197, 94, 0.15);
+}
+
+.am-5day-card:hover {
+  transform: translateY(-4px);
+  border-color: var(--green-500);
+  box-shadow: var(--shadow-md);
+}
+
+.am-5day-day {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: var(--text-dark);
+  margin-bottom: 8px;
+}
+
+.am-5day-emoji {
+  font-size: 38px;
+  line-height: 1;
+  margin-bottom: 12px;
+}
+
+.am-5day-temps {
+  font-size: 15px;
+  font-weight: 850;
+  color: var(--green-900);
+  margin-bottom: 4px;
+}
+
+.am-5day-desc {
+  font-size: 11.5px;
+  color: var(--muted);
+  font-weight: 600;
+}

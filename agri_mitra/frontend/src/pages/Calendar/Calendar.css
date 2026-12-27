@@ -1,0 +1,987 @@
+/* =========================================================
+   AGRI MITRA FARM CALENDAR & OPERATIONS STYLES
+   Matches design reference (media_1791973057140.jpg)
+========================================================= */
+
+.farm-calendar-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 24px 32px 60px;
+  background-color: #f7f9f6;
+  min-height: calc(100vh - 64px);
+  color: #1e293b;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   1. SUB-HEADER BAR
+   ───────────────────────────────────────────────────────────── */
+.cal-top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.cal-top-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.cal-brand-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cal-brand-title h1 {
+  font-size: 20px;
+  font-weight: 800;
+  color: #0f3621;
+  margin: 0;
+  letter-spacing: -0.02em;
+}
+
+.cal-brand-divider {
+  color: #94a3b8;
+  font-weight: 300;
+}
+
+.cal-brand-subtitle {
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.cal-filter-pills-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.cal-pill-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  border: 1px solid #e2e8f0;
+  background: #ffffff;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.cal-pill-btn:hover {
+  background: #f1f5f9;
+  border-color: #cbd5e1;
+}
+
+.cal-pill-btn.active {
+  background: #14532d;
+  color: #ffffff;
+  border-color: #14532d;
+  box-shadow: 0 2px 6px rgba(20, 83, 45, 0.2);
+}
+
+.cal-icon-pill-btn {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.cal-top-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.btn-ai-plan-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #ffffff;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(16, 185, 129, 0.25);
+  transition: all 0.2s ease;
+}
+
+.btn-ai-plan-trigger:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 5px 14px rgba(16, 185, 129, 0.35);
+}
+
+.btn-crop-schedule-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #ffffff;
+  color: #15803d;
+  border: 1.5px solid #bbf7d0;
+  padding: 7px 14px;
+  border-radius: 20px;
+  font-size: 12.5px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-crop-schedule-trigger:hover {
+  background: #f0fdf4;
+  border-color: #86efac;
+}
+
+.btn-new-task-main {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #15803d;
+  color: #ffffff;
+  border: none;
+  padding: 8px 18px;
+  border-radius: 20px;
+  font-size: 13.5px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 3px 8px rgba(21, 128, 61, 0.25);
+  transition: all 0.2s ease;
+}
+
+.btn-new-task-main:hover {
+  background: #166534;
+  transform: translateY(-1px);
+}
+
+.cal-header-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #475569;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.2s ease;
+}
+
+.cal-header-icon-btn:hover {
+  background: #f8fafc;
+  border-color: #cbd5e1;
+}
+
+.cal-notif-dot {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #ef4444;
+  border: 1px solid #ffffff;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   2. MAIN DUAL-COLUMN GRID LAYOUT
+   Left: Tasks Operations Panel (62%)
+   Right: Mini Calendar & Widgets (38%)
+   ───────────────────────────────────────────────────────────── */
+.cal-main-layout {
+  display: grid;
+  grid-template-columns: 1fr 340px;
+  gap: 24px;
+  align-items: start;
+}
+
+@media (max-width: 1080px) {
+  .cal-main-layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────
+   3. TASK CARDS LIST (Matching Reference Mockup)
+   ───────────────────────────────────────────────────────────── */
+.cal-tasks-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cal-search-input-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 8px 14px;
+  margin-bottom: 4px;
+}
+
+.cal-search-input-wrap input {
+  border: none;
+  outline: none;
+  font-size: 13.5px;
+  width: 100%;
+  color: #1e293b;
+}
+
+.cal-view-tabs-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 4px;
+}
+
+.cal-view-modes {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  background: #e2e8f0;
+  padding: 3px;
+  border-radius: 10px;
+}
+
+.cal-view-mode-btn {
+  border: none;
+  background: transparent;
+  padding: 5px 12px;
+  border-radius: 7px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #475569;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.cal-view-mode-btn.active {
+  background: #ffffff;
+  color: #0f3621;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+
+/* Task Row Card */
+.cal-task-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+  padding: 14px 18px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+  transition: all 0.2s ease;
+}
+
+.cal-task-card:hover {
+  border-color: #cbd5e1;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+}
+
+/* Colored Left Accent Bar */
+.cal-task-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 5px;
+  height: 100%;
+}
+
+.cal-task-card.cat-irrigation::before { background-color: #f97316; } /* Orange */
+.cal-task-card.cat-fertilizer::before { background-color: #eab308; } /* Amber */
+.cal-task-card.cat-harvesting::before { background-color: #eab308; } /* Gold */
+.cal-task-card.cat-pest_control::before { background-color: #ef4444; } /* Red/Salmon */
+.cal-task-card.cat-weeding::before { background-color: #06b6d4; } /* Teal */
+.cal-task-card.cat-soil_testing::before { background-color: #8b5cf6; } /* Purple */
+.cal-task-card.cat-general::before { background-color: #10b981; } /* Emerald */
+
+/* Left Side: Checkbox + Icon + Details */
+.task-card-left {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex: 1;
+}
+
+.task-checkbox-btn {
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: 2px solid #cbd5e1;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  color: transparent;
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.task-checkbox-btn:hover {
+  border-color: #15803d;
+}
+
+.task-checkbox-btn.checked {
+  background: #10b981;
+  border-color: #10b981;
+  color: #ffffff;
+}
+
+/* Category Icon Badge */
+.task-cat-icon-badge {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.cat-irrigation .task-cat-icon-badge { background: #fff7ed; color: #ea580c; }
+.cat-fertilizer .task-cat-icon-badge { background: #fefce8; color: #ca8a04; }
+.cat-harvesting .task-cat-icon-badge { background: #fefce8; color: #d97706; }
+.cat-pest_control .task-cat-icon-badge { background: #fef2f2; color: #dc2626; }
+.cat-weeding .task-cat-icon-badge { background: #ecfeff; color: #0891b2; }
+.cat-soil_testing .task-cat-icon-badge { background: #f5f3ff; color: #7c3aed; }
+.cat-general .task-cat-icon-badge { background: #f0fdf4; color: #16a34a; }
+
+.task-details-col {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.task-main-title {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.25;
+}
+
+.cal-task-card.is-done .task-main-title {
+  text-decoration: line-through;
+  color: #94a3b8;
+}
+
+.task-sub-location {
+  font-size: 12px;
+  color: #64748b;
+  font-weight: 500;
+}
+
+/* Right Side: Assignee + Date + Status + Menu */
+.task-card-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.task-assignee-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  font-size: 11px;
+  font-weight: 800;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #ffffff;
+}
+
+.avatar-blue { background: #0284c7; }
+.avatar-amber { background: #d97706; }
+.avatar-salmon { background: #e11d48; }
+.avatar-green { background: #16a34a; }
+
+.task-date-pill {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 10px;
+  border-radius: 8px;
+  background: #f1f5f9;
+  color: #475569;
+  white-space: nowrap;
+}
+
+.task-date-pill.overdue {
+  background: #fee2e2;
+  color: #b91c1c;
+  font-weight: 700;
+}
+
+.task-status-badge {
+  font-size: 11.5px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 8px;
+  white-space: nowrap;
+}
+
+.status-in_progress {
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+.status-scheduled {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.status-overdue {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.status-done {
+  background: #dcfce7;
+  color: #15803d;
+}
+
+.task-more-menu-btn {
+  background: transparent;
+  border: none;
+  color: #94a3b8;
+  padding: 4px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.task-more-menu-btn:hover {
+  background: #f1f5f9;
+  color: #1e293b;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   4. RIGHT PANEL WIDGETS
+   ───────────────────────────────────────────────────────────── */
+.cal-right-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cal-widget-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.02);
+}
+
+/* Mini Calendar Widget */
+.mini-cal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.mini-cal-title {
+  font-size: 14.5px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.mini-cal-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mini-cal-nav-btn {
+  background: transparent;
+  border: none;
+  color: #64748b;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.mini-cal-nav-btn:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.mini-cal-weekdays {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  text-align: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: #64748b;
+  margin-bottom: 6px;
+}
+
+.mini-cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+}
+
+.mini-cal-day {
+  height: 32px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #334155;
+  cursor: pointer;
+  position: relative;
+  transition: all 0.15s;
+}
+
+.mini-cal-day:hover {
+  background: #f1f5f9;
+}
+
+.mini-cal-day.empty {
+  cursor: default;
+  background: transparent;
+}
+
+.mini-cal-day.selected {
+  background: #14532d;
+  color: #ffffff;
+  font-weight: 800;
+  border-radius: 50%;
+}
+
+.mini-cal-day.has-task::after {
+  content: '';
+  position: absolute;
+  bottom: 2px;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background-color: #10b981;
+}
+
+.mini-cal-day.selected.has-task::after {
+  background-color: #86efac;
+}
+
+.mini-cal-legend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #f1f5f9;
+  font-size: 11px;
+  color: #64748b;
+}
+
+.mini-cal-legend-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #10b981;
+}
+
+/* Today Summary Mini Card */
+.today-summary-card {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.today-summary-title {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #0f172a;
+}
+
+.today-summary-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.today-stat-box {
+  display: flex;
+  flex-direction: column;
+}
+
+.today-stat-num {
+  font-size: 20px;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1;
+}
+
+.today-stat-num.active-num { color: #0284c7; }
+.today-stat-num.overdue-num { color: #ef4444; }
+
+.today-stat-label {
+  font-size: 11px;
+  font-weight: 600;
+  color: #64748b;
+  margin-top: 3px;
+}
+
+/* Team Mini Card */
+.team-widget-header {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 12px;
+}
+
+.team-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.team-member-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12.5px;
+  padding: 4px 0;
+  cursor: pointer;
+  border-radius: 6px;
+  transition: all 0.15s;
+}
+
+.team-member-row:hover {
+  background: #f8fafc;
+}
+
+.team-member-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.team-tasks-count-pill {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 12px;
+  background: #ecfeff;
+  color: #0891b2;
+}
+
+/* Next Up Card */
+.next-up-header {
+  font-size: 13.5px;
+  font-weight: 800;
+  color: #0f172a;
+  margin-bottom: 12px;
+}
+
+.next-up-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.next-up-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 8px 10px;
+  background: #f8fafc;
+  border-radius: 10px;
+  border: 1px solid #f1f5f9;
+}
+
+.next-up-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10b981;
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+
+.next-up-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.next-up-title {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.next-up-sub {
+  font-size: 11px;
+  color: #64748b;
+  margin-top: 1px;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   5. FULL MONTH VIEW & AGENDA VIEW
+   ───────────────────────────────────────────────────────────── */
+.month-view-calendar {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.02);
+}
+
+.month-view-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.month-view-cell {
+  min-height: 90px;
+  border: 1px solid #f1f5f9;
+  border-radius: 10px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.month-view-cell:hover {
+  border-color: #cbd5e1;
+  background: #f8fafc;
+}
+
+.month-view-cell.is-today {
+  border-color: #22c55e;
+  background: #f0fdf4;
+}
+
+.month-view-cell-num {
+  font-size: 12px;
+  font-weight: 700;
+  color: #475569;
+}
+
+.month-cell-task-chip {
+  font-size: 10px;
+  font-weight: 700;
+  padding: 2px 6px;
+  border-radius: 5px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ─────────────────────────────────────────────────────────────
+   6. MODALS (Add/Edit Task, AI Plan, Crop Schedule, Notifs)
+   ───────────────────────────────────────────────────────────── */
+.cal-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.5);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.cal-modal-content {
+  background: #ffffff;
+  border-radius: 20px;
+  width: 100%;
+  max-width: 580px;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+}
+
+.cal-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 24px;
+  border-bottom: 1px solid #e2e8f0;
+}
+
+.cal-modal-header h2 {
+  font-size: 18px;
+  font-weight: 800;
+  color: #0f172a;
+  margin: 0;
+}
+
+.cal-modal-close-btn {
+  background: transparent;
+  border: none;
+  color: #64748b;
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 6px;
+}
+
+.cal-modal-close-btn:hover {
+  background: #f1f5f9;
+  color: #0f172a;
+}
+
+.cal-modal-body {
+  padding: 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cal-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.cal-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cal-form-group label {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #334155;
+}
+
+.cal-form-group input,
+.cal-form-group select,
+.cal-form-group textarea {
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  padding: 9px 12px;
+  font-size: 13.5px;
+  color: #1e293b;
+  outline: none;
+  transition: all 0.2s;
+}
+
+.cal-form-group input:focus,
+.cal-form-group select:focus,
+.cal-form-group textarea:focus {
+  border-color: #22c55e;
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.12);
+}
+
+.cal-modal-footer {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+  padding: 16px 24px;
+  border-top: 1px solid #e2e8f0;
+  background: #f8fafc;
+  border-radius: 0 0 20px 20px;
+}
+
+.btn-secondary {
+  background: #ffffff;
+  border: 1px solid #cbd5e1;
+  color: #475569;
+  font-weight: 700;
+  padding: 9px 18px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.btn-primary {
+  background: #15803d;
+  border: none;
+  color: #ffffff;
+  font-weight: 700;
+  padding: 9px 20px;
+  border-radius: 10px;
+  cursor: pointer;
+}
+
+.btn-primary:hover {
+  background: #166534;
+}
+
+/* AI Plan Modal Extras */
+.ai-mascot-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  border-radius: 14px;
+  padding: 14px;
+}
+
+.ai-mascot-img {
+  width: 60px;
+  height: 60px;
+  border-radius: 14px;
+  object-fit: cover;
+  border: 2px solid #86efac;
+}
+
+.ai-plan-summary-text {
+  font-size: 13px;
+  color: #166534;
+  line-height: 1.4;
+}
+
+.ai-task-suggestion-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  padding: 12px 14px;
+}
+
+.ai-task-suggestion-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ai-task-explanation {
+  font-size: 12px;
+  color: #64748b;
+  font-style: italic;
+}

@@ -1,0 +1,11 @@
+{
+  "include": [
+    "backend"
+  ],
+  "extraPaths": [
+    "backend",
+    "backend/app",
+    "backend/services",
+    "C:/Python313/Lib/site-packages"
+  ]
+}
